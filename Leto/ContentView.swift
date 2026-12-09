@@ -1,11 +1,15 @@
 import SwiftUI
 
 struct ContentView: View {
+    let entries: [Entry]
+
     var body: some View {
-        Color.clear
+        List(entries) { entry in
+            Text(entry.text)
+        }
     }
 }
 
 #Preview {
-    ContentView()
+    ContentView(entries: Entry.sampleData)
 }
